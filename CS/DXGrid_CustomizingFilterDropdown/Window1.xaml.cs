@@ -23,15 +23,15 @@ namespace DXGrid_CustomizingFilterDropdown {
             });
             filterItems.Add(new CustomComboBoxItem() {
                 DisplayValue = "Registered in 2008",
-                EditValue = CriteriaOperator.Parse(string.Format(
-                "[RegistrationDate] >= #{0}# AND [RegistrationDate] < #{1}#",
-                new DateTime(2008, 1, 1), new DateTime(2009, 1, 1)))
+                EditValue = CriteriaOperator.Parse(
+                "[RegistrationDate] >= ? AND [RegistrationDate] < ?",
+                new DateTime(2008, 1, 1), new DateTime(2009, 1, 1))
             });
             filterItems.Add(new CustomComboBoxItem() {
                 DisplayValue = "Registered in 2009",
-                EditValue = CriteriaOperator.Parse(string.Format(
-                "[RegistrationDate] >= #{0}# AND [RegistrationDate] < #{1}#",
-                new DateTime(2009, 1, 1), new DateTime(2010, 1, 1)))
+                EditValue = CriteriaOperator.Parse(
+                "[RegistrationDate] >= ? AND [RegistrationDate] < ?",
+                new DateTime(2009, 1, 1), new DateTime(2010, 1, 1))
             });
             e.ComboBoxEdit.ItemsSource = filterItems;
         }
