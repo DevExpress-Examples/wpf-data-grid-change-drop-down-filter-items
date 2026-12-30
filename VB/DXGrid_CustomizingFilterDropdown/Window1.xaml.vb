@@ -19,8 +19,8 @@ Namespace DXGrid_CustomizingFilterDropdown
             If Not Equals(e.Column.FieldName, "RegistrationDate") Then Return
             Dim filterItems As List(Of Object) = New List(Of Object)()
             filterItems.Add(New CustomComboBoxItem() With {.DisplayValue = "(All)", .EditValue = New CustomComboBoxItem()})
-            filterItems.Add(New CustomComboBoxItem() With {.DisplayValue = "Registered in 2008", .EditValue = CriteriaOperator.Parse(String.Format("[RegistrationDate] >= #{0}# AND [RegistrationDate] < #{1}#", New DateTime(2008, 1, 1), New DateTime(2009, 1, 1)))})
-            filterItems.Add(New CustomComboBoxItem() With {.DisplayValue = "Registered in 2009", .EditValue = CriteriaOperator.Parse(String.Format("[RegistrationDate] >= #{0}# AND [RegistrationDate] < #{1}#", New DateTime(2009, 1, 1), New DateTime(2010, 1, 1)))})
+            filterItems.Add(New CustomComboBoxItem() With {.DisplayValue = "Registered in 2008", .EditValue = CriteriaOperator.Parse("[RegistrationDate] >= ? AND [RegistrationDate] < ?", New DateTime(2008, 1, 1), New DateTime(2009, 1, 1))})
+            filterItems.Add(New CustomComboBoxItem() With {.DisplayValue = "Registered in 2009", .EditValue = CriteriaOperator.Parse("[RegistrationDate] >= ? AND [RegistrationDate] < ?", New DateTime(2009, 1, 1), New DateTime(2010, 1, 1))})
             e.ComboBoxEdit.ItemsSource = filterItems
         End Sub
     End Class
